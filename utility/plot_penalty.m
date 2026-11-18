@@ -275,11 +275,27 @@ if (LogScale)
     hnl2=plot(Niter,log10(Jnl2),'kp','MarkerSize',8);
     set(hnl2, 'markerfacecolor', Corchid1)
   end
-  
+
   if (isfield(J,'RP'))
     hrp=plot(Niter,log10(J.RP(1,end)+J.b(end)),'kd','MarkerSize',8);
         set(hrp, 'markerfacecolor', 'm')
   end
+
+% Report.
+
+  Ja=log10(J.act(:));
+  Jo=log10(J.o(:));
+  Jb=log10(J.b(:)); ind=Jb<0;  Jb(ind)=0;
+  n=length(Ja);
+  disp(blanks(1));
+  disp([' Log10 Cost Function:   J(1) = ', num2str(Ja(1)), blanks(2),   ...
+        '  J(', num2str(n), ') = ', num2str(Ja(n)), blanks(2),          ...
+        '  Jnl = ', num2str(log10(Jnl))]);
+  disp(['                       Jo(1) = ', num2str(Jo(1)), blanks(2),   ...
+        ' Jo(', num2str(n), ') = ', num2str(Jo(n))]);
+  disp(['                       Jb(1) = ', num2str(Jb(2)), blanks(2),   ...
+        ' Jb(', num2str(n), ') = ', num2str(Jb(n))]);
+
 else
   ha=plot(iter, J.act(:), 'c-', 'LineWidth', 2);
   hold on;

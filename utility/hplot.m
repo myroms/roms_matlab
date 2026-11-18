@@ -234,8 +234,8 @@ end
 
 if (isfield(P, 'shading'))
   switch (P.shading)
-    case 'facetted'
-      shading facetted;
+    case {'faceted', 'false'}
+      shading faceted;
     case 'flat'
       shading flat;
     case 'interp'

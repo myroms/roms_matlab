@@ -1,5 +1,5 @@
 function [lon,lat,h]=get_bath(Llon,Rlon,Blat,Tlat,varargin)
-  
+
 %
 % GET_BATH:  Extract bathymetry and elevation from a ETOPO NetCDF file
 %
@@ -12,7 +12,7 @@ function [lon,lat,h]=get_bath(Llon,Rlon,Blat,Tlat,varargin)
 %                |      |
 %                |      |
 %                |______|
-%    (Llon, Blat)    
+%    (Llon, Blat)
 %
 % On Input:
 %
@@ -33,18 +33,22 @@ function [lon,lat,h]=get_bath(Llon,Rlon,Blat,Tlat,varargin)
 %
 %    InpFile      Input ETOPO file (Optional, string)
 %
-%                   InpFile = '~/ocean/repository/matlab/bathymetry/etopo5.nc'
-%                             (default)
+%                   InpFile = 'etopo5' (default)
+%                             'etopo2'
 %
 % On Ouput:
 %
-%    lon          Extracted coastline longitude       
+%    lon          Extracted coastline longitude
 %
-%    lat          Extracted coastline latitude       
+%    lat          Extracted coastline latitude
 %
-%    h            Extracted bathymetry and elevation (m)       
+%    h            Extracted bathymetry and elevation (m)
 %
- 
+% Use the following commands to plot extracted bathymetry:
+%
+%    pcolor(lon,lat,h); shading flat; colorbar; demcmap(h, 256);
+%
+
 % svn $Id$
 %===========================================================================%
 %  Copyright (c) 2002-2026 The ROMS Group                                   %
@@ -55,11 +59,12 @@ function [lon,lat,h]=get_bath(Llon,Rlon,Blat,Tlat,varargin)
 % Set optional arguments
 
 OutFile = [];
-InpFile = '~/ocean/repository/matlab/bathymetry/etopo5.nc';
+InpFile = which('etopo5');
 
 switch numel(varargin)
  case 1
    OutFile = varargin{1};
+   InpFile = 'etopo5'
  case 2
    OutFile = varargin{1};
    InpFile = varargin{2};

@@ -1,7 +1,7 @@
 function [S]=obs_read(ncfile)
 
 %
-% OBS_READ:  Reads ROMS 4D-Var observation NetCDF file
+% OBS_READ:  Reads ROMS legacy 4D-Var observation NetCDF file
 %
 % [S]=obs_read(ncfile)
 %
@@ -35,12 +35,19 @@ function [S]=obs_read(ncfile)
 %              S.error          observation error
 %              S.value          observation value
 %
+%            The H(x) variables are read if available:
+%            (ncfile is a ROMS DAV file, roms_mod.nc)
+%
+%              S.hofx           NLM H(x) values for each outer loop
+%              S.hofx_initial   NLM background H(x) values
+%              S.hofx_final     NLM analysis H(x) values
+%
 %            The following optional variables will be read if available:
 %
 %              S.provenance     observation origin
 %              S.lon            observation longitude
 %              S.lat            observation latitude
-% 
+%
 %            The following variable attributes will be read if available:
 %
 %              S.state_flag_values     obs_type 'flag_values' attribute
@@ -55,7 +62,7 @@ function [S]=obs_read(ncfile)
 %              S.global_sources        'obs_sources' global attribute
 %
 
-% svn $Id$
+% git $Id$
 %=========================================================================%
 %  Copyright (c) 2002-2026 The ROMS Group                                 %
 %    Licensed under a MIT/X style license                                 %
@@ -93,11 +100,18 @@ got.label=0;
 % set reference date in the 'ISO 8601 date and time UTC' format.
 
 TimeAtt = nc_getatt(ncfile, 'units', 'obs_time');
+if (strfind(TimeAtt, 'T'))
+  TimeAtt = replace(TimeAtt, 'T', blanks(1));
+end
+if (strfind(TimeAtt, 'Z'))
+  TimeAtt = replace(TimeAtt, 'Z', blanks(1));
+end
+S.time_units = TimeAtt;
 ind = strfind(TimeAtt,'since');
 if (isempty(ind))
   TimeAtt = nc_getatt(ncfile, 'units', 'survey_time');
   ind = strfind(TimeAtt,'since');
-end  
+end
 
 if (~isempty(ind))
   epoch = datenum(TimeAtt(ind+6:ind+24));
@@ -105,7 +119,7 @@ if (~isempty(ind))
   S.reference_date = datestr(epoch, 'yyyy-mm-ddTHH:MM:SSZ');
 else
   S.reference_time = [];
-  S.reference_date = [];  
+  S.reference_date = [];
 end
 
 %  Insure that read vector variables have the singleton in the first
@@ -196,6 +210,19 @@ for n=1:nvars
         S.value=transpose(S.value);
       end
       S.Ndatum=length(S.value);
+    case 'NLmodel_value'
+      S.hofx=nc_read(ncfile,'NLmodel_value');
+      S.hofx=transpose(S.hofx);
+    case 'NLmodel_initial'
+      S.hofx_initial=nc_read(ncfile,'NLmodel_initial');
+      if (size(S.hofx_initial,1) > 1)
+        S.hofx_initial=transpose(S.hofx_initial);
+      end
+    case 'NLmodel_final'
+      S.hofx_final=nc_read(ncfile,'NLmodel_final');
+      if (size(S.hofx_final,1) > 1)
+        S.hofx_final=transpose(S.hofx_final);
+      end
   end
 end
 
@@ -225,7 +252,7 @@ end
 %  Read in 'flag_values' and 'flag_meanings attributes for variable
 %  'obs_provenace'.
 
-if (got.provenance) 
+if (got.provenance)
   ivar=strcmp({I.Variables.Name},'obs_provenance');
   if (strcmp({I.Variables(ivar).Attributes.Name},'flag_values'))
     Avalue=nc_getatt(ncfile,'flag_values','obs_provenance');
@@ -242,10 +269,10 @@ if (got.provenance)
     end
   end
 end
-  
+
 % Read in 'title' global attribute.
 
-if (strcmp({I.Attributes.Name},'title'))
+if any((strcmp({I.Attributes.Name},'title')))
   Avalue=nc_getatt(ncfile,'title');
   if (~isempty(Avalue))
     S.title=Avalue;
@@ -254,7 +281,7 @@ end
 
 % Read in 'grd_file' global attribute.
 
-if (strcmp({I.Attributes.Name},'grd_file'))
+if any((strcmp({I.Attributes.Name},'grd_file')))
   Avalue=nc_getatt(ncfile,'grd_file');
   if (~isempty(Avalue))
     S.grd_file=Avalue;
@@ -263,16 +290,35 @@ end
 
 % Read in 'grid_Lm_Mm_N' global attribute.
 
-if (strcmp({I.Attributes.Name},'grd_Lm_Mm_N'))
+if any((strcmp({I.Attributes.Name},'grd_Lm_Mm_N')))
   Avalue=nc_getatt(ncfile,'grid_Lm_Mm_N');
   if (~isempty(Avalue))
     S.grid_Lm_Mm_N=int32(Avalue);
   end
 end
 
+
+% Read in 'str_date' global attribute.
+
+if any((strcmp({I.Attributes.Name},'str_date')))
+  Avalue=nc_getatt(ncfile,'str_date');
+  if (~isempty(Avalue))
+    S.str_date=Avalue;
+  end
+end
+
+% Read in 'end_date' global attribute.
+
+if any((strcmp({I.Attributes.Name},'end_date')))
+  Avalue=nc_getatt(ncfile,'end_date');
+  if (~isempty(Avalue))
+    S.end_date=Avalue;
+  end
+end
+
 % Read in 'state_variables' global attribute.
 
-if (strcmp({I.Attributes.Name},'state_variables'))
+if any((strcmp({I.Attributes.Name},'state_variables')))
   Avalue=nc_getatt(ncfile,'state_variables');
   if (~isempty(Avalue))
     S.global_variables=Avalue;
@@ -290,7 +336,7 @@ end
 
 % Read in 'obs_sources' global attribute.
 
-if (strcmp({I.Attributes.Name},'obs_sources'))
+if any((strcmp({I.Attributes.Name},'obs_sources')))
   Avalue=nc_getatt(ncfile,'obs_sources');
   if (~isempty(Avalue))
     S.global_sources=Avalue;

@@ -134,7 +134,7 @@ Jp = Jv;
 if (Lplot)
 
 % Fine and Coarse grids fractional coordinates.
-  
+
   [YrF, XrF] = meshgrid(0.5:1:Mp-0.5, 0.5:1:Lp-0.5);      % RHO-points
   [YpF, XpF] = meshgrid(1.0:1:M     , 1.0:1:L     );      % PSI-points
   [YuF, XuF] = meshgrid(0.5:1:Mp-0.5, 1.0:1:L     );      % U-points
@@ -146,9 +146,9 @@ if (Lplot)
   XpC = XpF(Ip, Jp)+delta;  YpC = YpF(Ip, Jp)+delta;
   XuC = XuF(Iu, Ju)+delta;  YuC = YuF(Iu, Ju);
   XvC = XvF(Iv, Jv);        YvC = YvF(Iv, Jv)+delta;
-  
+
 % Fine grid physical boundary perimeter.
-  
+
   Istr = 1;  Iend = L;
   Jstr = 1;  Jend = M;
 
@@ -176,27 +176,27 @@ if (Lplot)
            squeeze(YpC(Iend,Jstr+1:Jend))';                         ...
            squeeze(flipud(YpC(Istr:Iend-1,Jend)));                  ...
            squeeze(fliplr(YpC(Istr,Jstr:Jend-1)))'];
-  
+
 % Grid makers colors: RHO, PSI, U, and V.
 
   Color = ['k', 'g', 'b', 'r'];
 
 % Finer Grid, SouthWestern Corner.
-  
+
   figure;
-  
-  gr = plot(XrF, YrF, 'k:', XrF', YrF', 'k:');
+
+  gr = plot(XrF, YrF, 'k:', XrF', YrF', 'k:', 'LineWidth', 0.5);
   hold on;
 
-  gp = plot(XboxF, YboxF, 'k-', 'LineWidth', 2);
-  
-  fc(1) = plot(XrF(:), YrF(:), 's',                                 ...
+  gp = plot(XboxF, YboxF, 'k-', 'LineWidth', 3);
+
+  fc(1) = plot(XrF(:), YrF(:), 's', 'MarkerSize', 10,               ...
                'MarkerEdgeColor', 'none', 'MarkerFaceColor', Color(1));
-  fc(2) = plot(XpF(:), YpF(:), 'o',                                 ...
+  fc(2) = plot(XpF(:), YpF(:), 'o', 'MarkerSize', 10,               ...
                'MarkerEdgeColor', 'none', 'MarkerFaceColor', Color(2));
-  fc(3) = plot(XuF(:), YuF(:), 'd',                                 ...
+  fc(3) = plot(XuF(:), YuF(:), 'd', 'MarkerSize', 10,               ...
                'MarkerEdgeColor', 'none', 'MarkerFaceColor', Color(3));
-  fc(4) = plot(XvF(:), YvF(:), 'v',                                 ...
+  fc(4) = plot(XvF(:), YvF(:), 'v', 'MarkerSize', 10,               ...
                'MarkerEdgeColor', 'none', 'MarkerFaceColor', Color(4));
 
   axis ([0 5 0 5])
@@ -204,24 +204,24 @@ if (Lplot)
   xlabel(['Decimation Factor = ', num2str(Gfactor)]);
   legend(fc,'RHO', 'PSI', 'U', 'V', 'location', 'NorthEastOutside');
   hold off;
-  print('finer_SWcorner.png', '-dpng', '-r300'); 
+  print('finer_SWcorner.png', '-dpng', '-r300');
 
 % Finer Grid, NorthEastern Corner.
-  
+
   figure;
-  
-  gr = plot(XrF, YrF, 'k:', XrF', YrF', 'k:');
+
+  gr = plot(XrF, YrF, 'k:', XrF', YrF', 'k:', 'LineWidth', 0.5);
   hold on;
 
-  gp = plot(XboxF, YboxF, 'k-', 'LineWidth', 2);
-  
-  fc(1) = plot(XrF(:), YrF(:), 's',                                 ...
+  gp = plot(XboxF, YboxF, 'k-', 'LineWidth', 3);
+
+  fc(1) = plot(XrF(:), YrF(:), 's', 'MarkerSize', 10,               ...
                'MarkerEdgeColor', 'none', 'MarkerFaceColor', Color(1));
-  fc(2) = plot(XpF(:), YpF(:), 'o',                                 ...
+  fc(2) = plot(XpF(:), YpF(:), 'o', 'MarkerSize', 10,               ...
                'MarkerEdgeColor', 'none', 'MarkerFaceColor', Color(2));
-  fc(3) = plot(XuF(:), YuF(:), 'd',                                 ...
+  fc(3) = plot(XuF(:), YuF(:), 'd', 'MarkerSize', 10,               ...
                'MarkerEdgeColor', 'none', 'MarkerFaceColor', Color(3));
-  fc(4) = plot(XvF(:), YvF(:), 'v',                                 ...
+  fc(4) = plot(XvF(:), YvF(:), 'v', 'MarkerSize', 10,               ...
                'MarkerEdgeColor', 'none', 'MarkerFaceColor', Color(4));
 
   axis ([L-5 L+1 M-5 M+1])
@@ -229,28 +229,28 @@ if (Lplot)
   xlabel(['Decimation Factor = ', num2str(Gfactor)]);
   legend(fc,'RHO', 'PSI', 'U', 'V', 'location', 'NorthEastOutside');
   hold off;
-  print('finer_NEcorner.png', '-dpng', '-r300'); 
-  
+  print('finer_NEcorner.png', '-dpng', '-r300');
+
 % Coarser Grid, SouthWestern Corner.
-  
+
   figure;
-  
-  gr = plot(XrF, YrF, 'k:', XrF', YrF', 'k:');
+
+  gr = plot(XrF, YrF, 'k:', XrF', YrF', 'k:', 'LineWidth', 0.5);
   hold on;
 
-  gu = plot(XuF, YuF, 'k:', XuF', YuF', 'k:');
-  gv = plot(XvF, YvF, 'k:', XvF', YvF', 'k:');
+  gu = plot(XuF, YuF, 'k:', XuF', YuF', 'k:', 'LineWidth', 0.5);
+  gv = plot(XvF, YvF, 'k:', XvF', YvF', 'k:', 'LineWidth', 0.5);
 
-  gf = plot(XboxF, YboxF, 'k-', 'LineWidth', 2);
-  gc = plot(XboxC, YboxC, 'm-', 'LineWidth', 2);
-  
-  fc(1) = plot(XrC(:), YrC(:), 's',                                 ...
+  gf = plot(XboxF, YboxF, 'k-', 'LineWidth', 3);
+  gc = plot(XboxC, YboxC, 'm-', 'LineWidth', 3);
+
+  fc(1) = plot(XrC(:), YrC(:), 's', 'MarkerSize', 10,               ...
                'MarkerEdgeColor', 'none', 'MarkerFaceColor', Color(1));
-  fc(2) = plot(XpC(:), YpC(:), 'o',                                 ...
+  fc(2) = plot(XpC(:), YpC(:), 'o', 'MarkerSize', 10,               ...
                'MarkerEdgeColor', 'none', 'MarkerFaceColor', Color(2));
-  fc(3) = plot(XuC(:), YuC(:), 'd',                                 ...
+  fc(3) = plot(XuC(:), YuC(:), 'd', 'MarkerSize', 10,               ...
                'MarkerEdgeColor', 'none', 'MarkerFaceColor', Color(3));
-  fc(4) = plot(XvC(:), YvC(:), 'v',                                 ...
+  fc(4) = plot(XvC(:), YvC(:), 'v', 'MarkerSize', 10,               ...
                'MarkerEdgeColor', 'none', 'MarkerFaceColor', Color(4));
 
   axis ([0 Gfactor*3 0 Gfactor*3])
@@ -258,28 +258,28 @@ if (Lplot)
   xlabel(['Decimation Factor = ', num2str(Gfactor)]);
   legend(fc,'RHO', 'PSI', 'U', 'V', 'location', 'NorthEastOutside');
   hold off;
-  print('coarser_SWcorner.png', '-dpng', '-r300'); 
-  
+  print('coarser_SWcorner.png', '-dpng', '-r300');
+
 % Coarser Grid, NorthEastern Corner.
-  
+
   figure;
-  
-  gr = plot(XrF, YrF, 'k:', XrF', YrF', 'k:');
+
+  gr = plot(XrF, YrF, 'k:', XrF', YrF', 'k:', 'LineWidth', 0.5);
   hold on;
 
-  gu = plot(XuF, YuF, 'k:', XuF', YuF', 'm:');
-  gv = plot(XvF, YvF, 'k:', XvF', YvF', 'm:');
+  gu = plot(XuF, YuF, 'k:', XuF', YuF', 'k:', 'LineWidth', 0.5);
+  gv = plot(XvF, YvF, 'k:', XvF', YvF', 'k:', 'LineWidth', 0.5);
 
-  gf = plot(XboxF, YboxF, 'k-', 'LineWidth', 2);
-  gc = plot(XboxC, YboxC, 'm-', 'LineWidth', 2);
-  
-  fc(1) = plot(XrC(:), YrC(:), 's',                                 ...
+  gf = plot(XboxF, YboxF, 'k-', 'LineWidth', 3);
+  gc = plot(XboxC, YboxC, 'm-', 'LineWidth', 3);
+
+  fc(1) = plot(XrC(:), YrC(:), 's', 'MarkerSize', 10,               ...
                'MarkerEdgeColor', 'none', 'MarkerFaceColor', Color(1));
-  fc(2) = plot(XpC(:), YpC(:), 'o',                                 ...
+  fc(2) = plot(XpC(:), YpC(:), 'o', 'MarkerSize', 10,               ...
                'MarkerEdgeColor', 'none', 'MarkerFaceColor', Color(2));
-  fc(3) = plot(XuC(:), YuC(:), 'd',                                 ...
+  fc(3) = plot(XuC(:), YuC(:), 'd', 'MarkerSize', 10,               ...
                'MarkerEdgeColor', 'none', 'MarkerFaceColor', Color(3));
-  fc(4) = plot(XvC(:), YvC(:), 'v',                                 ...
+  fc(4) = plot(XvC(:), YvC(:), 'v', 'MarkerSize', 10,               ...
                'MarkerEdgeColor', 'none', 'MarkerFaceColor', Color(4));
 
   axis ([L-Gfactor*3 L+1 M-Gfactor*3 M+1])
@@ -287,7 +287,7 @@ if (Lplot)
   xlabel(['Decimation Factor = ', num2str(Gfactor)]);
   legend(fc,'RHO', 'PSI', 'U', 'V', 'location', 'NorthEastOutside');
   hold off;
-  print('coarser_NEcorner.png', '-dpng', '-r300'); 
+  print('coarser_NEcorner.png', '-dpng', '-r300');
 
 end
 
@@ -311,7 +311,7 @@ if (any(contains(dnames, 'xi_psi')))
   C.Dimensions(strcmp({C.Dimensions.Name},'xi_psi' )).Length = length(Ip);
   C.Dimensions(strcmp({C.Dimensions.Name},'eta_psi')).Length = length(Jp);
 end
-  
+
 if (any(contains(dnames, 'xi_u')))
   C.Dimensions(strcmp({C.Dimensions.Name},'xi_u'   )).Length = length(Iu);
   C.Dimensions(strcmp({C.Dimensions.Name},'eta_u'  )).Length = length(Ju);
@@ -321,7 +321,7 @@ if (any(contains(dnames, 'xi_v')))
   C.Dimensions(strcmp({C.Dimensions.Name},'xi_v'   )).Length = length(Iv);
   C.Dimensions(strcmp({C.Dimensions.Name},'eta_v'  )).Length = length(Jv);
 end
-  
+
 if (any(contains(dnames, 'IorJ')))
   IorJ = max(Im,Jm);
   obc  = C.Dimensions(strcmp({C.Dimensions.Name},'obc_adjust')).Length;
@@ -356,7 +356,7 @@ else
     Nrec = C.Dimensions(strcmp({C.Dimensions.Name}, RecDim)).Length;
     C.Dimensions(strcmp({C.Dimensions.Name}, RecDim)).Length = 0;
   else
-    RecDim = 'NONE';  
+    RecDim = 'NONE';
     Nrec = 0;
   end
 end
@@ -370,7 +370,7 @@ disp(['Input  File = ', Iname]);
 disp(['Output File = ', Oname]);
 if (got_grid)
   disp(['Output File = ', Gname]);
-end  
+end
 disp(['Input  Grid = ', num2str(Lp),' x ',num2str(Mp),' x ',num2str(N)]);
 disp(['Output Grid = ', num2str(Im),' x ',num2str(Jm),' x ',num2str(N)]);
 disp(['    Gfactor = ', num2str(Gfactor)]);
@@ -428,7 +428,7 @@ for n = 1:nvars
     end                                   % get metrics from coarser file
 
     disp(['Processing time-independent variable: ', Vname]);
-    
+
     Vtype  = 'NONE';
     if (any(strcmp(Dnames,'xi_rho'))),     Vtype = 'RHO'; end
     if (any(strcmp(Dnames,'xi_psi'))),     Vtype = 'PSI'; end
@@ -439,7 +439,7 @@ for n = 1:nvars
     Km = 0;
     if (any(strcmp(Dnames,'s_rho'))), Km = N; end
     if (any(strcmp(Dnames,'s_w'  ))), Km = N+1; end
-      
+
     F = nc_read(Iname, Vname);            % if got_grid = false
     mydims = length(size(F));
     switch Vtype
@@ -473,7 +473,7 @@ for n = 1:nvars
         nc_write(Oname, Vname, Fout);
       otherwise                           % Information arrays
         nc_write(Oname, Vname, F);
-    end      
+    end
   else
     disp(['Processing time-independent variable: ', Vname]);
 
@@ -496,7 +496,7 @@ end
 
 % Finally, process time-dependent variables with record dimension.
 
-for rec=1:Nrec    
+for rec=1:Nrec
 
   for n = 1:nvars
     Vname  = C.Variables(n).Name;
@@ -518,11 +518,11 @@ for rec=1:Nrec
         Km = 0;
         if (any(strcmp(Dnames,'s_rho'))), Km = N; end
         if (any(strcmp(Dnames,'s_w'  ))), Km = N+1; end
-      
+
         disp(['Processing time-dependent variable: ', Vname, ', (',   ...
               Vtype, '-points)']);
 
-        F = nc_read(Iname, Vname, rec);    
+        F = nc_read(Iname, Vname, rec);
         if (nvdims > 2)                   % 2D or 3D fields
           switch Vtype
             case ('RHO')
@@ -530,13 +530,13 @@ for rec=1:Nrec
               Jc = Jr;
             case ('PSI')
               Ic = Ip;
-              Jc = Jp; 
+              Jc = Jp;
             case ('U')
               Ic = Iu;
-              Jc = Ju; 
+              Jc = Ju;
             case ('V')
               Ic = Iv;
-              Jc = Jv;       
+              Jc = Jv;
             case ('OBC')
               if (Im >= Jm)
                 Bc = Ir;
@@ -551,7 +551,7 @@ for rec=1:Nrec
             Fout = zeros([Im Jm frc]);
             for k = 1:frc
               Fout(:,:,k) = squeeze(F(Ic,Jc,k));
-            end    
+            end
             nc_write(Oname, Vname, Fout, rec);
           elseif (strcmp(Vtype, 'OBC'))   % Process OBC adjustment
             if (Km > 0)
@@ -572,19 +572,19 @@ for rec=1:Nrec
               end
             end
             nc_write(Oname, Vname, Fout, rec);
-          else          
+          else
             if (Km > 0)                   % Process 3D state field
               Im = length(Ic);
               Jm = length(Jc);
               Fout = zeros([Im Jm Km]);
               for k = 1:Km
                 Fout(:,:,k) = squeeze(F(Ic,Jc,k));
-              end  
+              end
             else                          % Process 2D state field
               Fout = F(Ic, Jc);
             end
             nc_write(Oname, Vname, Fout, rec);
-          end  
+          end
         else                              % Process time coordinate
           nc_write(Oname, Vname, F, rec);
         end

@@ -6,7 +6,7 @@ function [lon,lat,h]=x_etopo(Llon, Rlon, Blat, Tlat, dataset);
 % [lon,lat,h]=x_etopo(Llon, Rlon, Blat, Tlat, dataset)
 %
 % This function extract bathymetry data from a ETOPO dataset NetCDF file
-% in the specified geographical area. Only the 'etopo5.nc' is distributed 
+% in the specified geographical area. Only the 'etopo5.nc' is distributed
 % in this repository.  The other files are too large for distribution.
 %
 %
@@ -17,8 +17,8 @@ function [lon,lat,h]=x_etopo(Llon, Rlon, Blat, Tlat, dataset);
 %    Blat          Bottom corner latitude (degrees_north)
 %    Tlat          Top    corner latitude (degrees_north)
 %    dataset       ETOPO dataset to use (string)
-%                    'etopo5'       five-minute resolution 
-%                    'etopo2'       two-minute  resolution 
+%                    'etopo5'       five-minute resolution
+%                    'etopo2'       two-minute  resolution
 %                    'etopo1'       one-minute  resolution
 %
 % On Output:
@@ -30,7 +30,7 @@ function [lon,lat,h]=x_etopo(Llon, Rlon, Blat, Tlat, dataset);
 % Use the following commands to plot:
 %
 %    pcolor(lon,lat,h); shading flat; colorbar; demcmap(h, 256);
-%    
+%
 
 % svn $Id$
 %=========================================================================%
@@ -49,16 +49,16 @@ switch (dataset)
   case 'etopo1'
     Fname=which('etopo1.nc');
   otherwise
-    error(['X_ETOPO: cannot find topography dataset, ',datset]);
-end  
+    error(['X_ETOPO: cannot find topography dataset, ',dataset]);
+end
 
 if (isempty(Fname))
   error(['X_ETOPO: cannot find ETOPO file: ', strcat(dataset,'.nc')]);
 end
-  
+
 %--------------------------------------------------------------------------
 %  Read in ETOPO data longitude and latitude.  The ETOPO dataset longitude
-%  in the provided file goes from -180 to 180.  
+%  in the provided file goes from -180 to 180.
 %--------------------------------------------------------------------------
 
 x=nc_read(Fname,'topo_lon');

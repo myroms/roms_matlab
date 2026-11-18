@@ -96,7 +96,7 @@ V = struct('Filename', '',                                              ...
 
 % Inquire information about requested variable.
 
-Info = ncinfo(ncfile,Vname);
+Info = ncinfo(ncfile, Vname);
 
 % Determine C-grid type.
 
@@ -126,7 +126,7 @@ if (nvdims > 0),
       case 's_w'
         wgrid = 5;
     end
-  end  
+  end
   if (wgrid == 5),
     Ctype.Name  = 'w-velocity point';
     Ctype.Value = 5;
@@ -209,7 +209,7 @@ V = struct('Filename', '',                                              ...
 
 %  Inquire information from URL NetCDF file, use SNCTOOLS.
 
-Info = nc_varinfo(ncfile,Vname); 
+Info = nc_varinfo(ncfile,Vname);
 
 % Determine C-grid type.
 
@@ -240,7 +240,7 @@ if (nvdims > 0),
       case 's_w'
         wgrid = 5;
     end
-  end  
+  end
   if (wgrid == 5),
     Ctype.Name  = 'w-velocity point';
     Ctype.Value = 5;
@@ -327,14 +327,14 @@ V = struct('Filename', '',                                              ...
            'ncType', []);
 
 % Open NetCDF file.
- 
+
 [ncid]=mexnc('ncopen',ncfile,'nc_nowrite');
 if (ncid == -1),
   error(['NC_VINFO: ncopen - unable to open file: ', ncfile]);
 end
- 
+
 %  Supress all error messages from NetCDF.
- 
+
 mexnc('setopts',0);
 
 %  Get variable ID.
@@ -353,9 +353,9 @@ end,
 if (status == -1),
   error(['NC_VINFO: ncinquire - cannot inquire file: ',ncfile]);
 end,
- 
+
 % Get information about requested variable.
- 
+
 [~,nctype,nvdims,dimids,nvatts,status]=mexnc('ncvarinq',ncid,varid);
 if (status == -1),
   error(['NC_VINFO: ncvarinq - unable to inquire about variable: ',Vname]);
@@ -395,7 +395,7 @@ if (nvdims > 0),
           Ctype.Value = 4;
         case 's_w'
           wgrid = 5;
-      end      
+      end
       V.Dimensions(n).Name   = name;
       V.Dimensions(n).Length = size;
       if (dimids(n) == recdim),
@@ -425,9 +425,9 @@ if (nvatts > 0),
       disp(mexnc('strerror',status));
       error(['NC_VINFO: inq_attname: error while inquiring attribute: ',...
              num2str(n)]);
-    end 
+    end
     V.Attributes(n).Name = attnam;
-    
+
     [atype,status]=mexnc('inq_atttype',ncid,varid,attnam);
     if (status < 0),
       disp('  ');
@@ -445,7 +445,7 @@ if (nvatts > 0),
           error(['NC_VINFO: get_att_text - unable to read attribute ',  ...
                  '"',attnam,'"in variable: ',Vname,'.']);
         end
-        V.Attributes(n).Value = avalue;  
+        V.Attributes(n).Value = avalue;
       case (nc_constant('nc_int'))
         [avalue,status]=mexnc('get_att_int', ncid,varid,attnam);
         if (status < 0),
@@ -454,7 +454,7 @@ if (nvatts > 0),
           error(['NC_VINFO: get_att_int - unable to read attribute ',   ...
                  '"',attnam,'"in variable: ',Vname,'.']);
         end
-        V.Attributes(n).Value = avalue;   
+        V.Attributes(n).Value = avalue;
       case (nc_constant('nc_float'))
         [avalue,status]=mexnc('get_att_float',ncid,varid,attnam);
         if (status < 0),
@@ -538,20 +538,20 @@ function info = nc_varinfo(ncfile,varname,field)
 %
 %     Name      - A string containing the name of the variable.
 %     Datatype  - The datatype of the variable.
-%     Unlimited - Either 1 if the variable has an unlimited dimension or 
+%     Unlimited - Either 1 if the variable has an unlimited dimension or
 %                   0 if not.
-%     Dimension - a cell array with the names of the dimensions upon 
+%     Dimension - a cell array with the names of the dimensions upon
 %                   which this variable depends.
 %     Size      - Size of the variable.
-%     Attribute - An array of structures corresponding to the attributes 
+%     Attribute - An array of structures corresponding to the attributes
 %                   defined for the specified variable.
-%                         
+%
 %   INFO = NC_VARINFO(NCFILE,VARNAME,<'field'>)
 %
-% Returns only one of the above fields: Datatype, Unlimited, Dimension, 
+% Returns only one of the above fields: Datatype, Unlimited, Dimension,
 % Size, Attribute. Handy for use in expressions.
 %
-% Each "Attribute" element is a struct itself and contains the following 
+% Each "Attribute" element is a struct itself and contains the following
 % fields:
 %
 %     Name      - A string containing the name of the attribute.
@@ -581,7 +581,7 @@ function info = nc_varinfo(ncfile,varname,field)
 info = nc_varinfo_java(ncfile,varname);
 
 if nargin > 2,
-  info = info.(field); 
+  info = info.(field);
 end
 
 return
@@ -590,9 +590,9 @@ function Dataset = nc_varinfo_java(ncfile,varname)
 
 % Java backend for NC_VARINFO.
 
-import ucar.nc2.dods.*     
-import ucar.nc2.*         
-                           
+import ucar.nc2.dods.*
+import ucar.nc2.*
+
 close_it = true;
 
 % Try it as a local file.  If not a local file, try as via HTTP,
@@ -610,7 +610,7 @@ elseif exist(ncfile,'file')
   fclose(fid);
   jncid = NetcdfFile.open(ncfile);
 else
-  try 
+  try
     jncid = NetcdfFile.open ( ncfile );
     catch %#ok<CTCH>
       try
@@ -654,11 +654,11 @@ function Dataset = nc_varidinfo_java(jvarid)
 % nc_varinfo, and uses the java API.
 %
 % USAGE:   Dataset = nc_varidinfo_java(jvarid);
-% 
+%
 % PARAMETERS:
 %
 % Input:
-%     jvarid:  
+%     jvarid:
 %         of type ucar.nc2.dods.DODSVariable
 % Output:
 %     Dataset:
@@ -754,8 +754,8 @@ function Attribute = nc_attsinfo_java(j_att_list)
 %         "ucar.nc2.Attribute"
 % Output:
 %     Attribute:
-%         Structure array of attribute metadata.  The fields are 
-%         
+%         Structure array of attribute metadata.  The fields are
+%
 %         Name
 %         Nctype (backwards compatibility)
 %         Datatype
@@ -767,7 +767,7 @@ j = 0;
 Attribute = struct('Name','','Nctype',0,'Datatype','','Value',[]);
 
 while 1
-    
+
 % This throws an exception when we've reached the end of the list.
 
   try
@@ -775,7 +775,7 @@ while 1
     catch %#ok<CTCH>
       break;
   end
-    
+
   j = j + 1;
   Attribute(j) = nc_attinfo_java(jatt);
 
@@ -792,71 +792,71 @@ function Attribute = nc_attinfo_java(jatt)
 % NC_ATTINFO_JAVA:  return metadata about netcdf attribute
 
 Attribute = struct('Name','','Nctype',0,'Datatype','','Value',[]);
-    
+
 Attribute.Name = char(jatt.getName());
-    
+
 datatype = char(jatt.getDataType().toString());
 
 switch ( datatype )
   case 'double'
     Attribute.Nctype = 6; %#ok<*AGROW>
     Attribute.Datatype = 'double';
-        
+
     j_array = jatt.getValues();
     values = j_array.copyTo1DJavaArray();
     Attribute.Value = double(values)';
-        
+
   case 'float'
     Attribute.Nctype = 5;
     Attribute.Datatype = 'single';
-        
+
     j_array = jatt.getValues();
     values = j_array.copyTo1DJavaArray();
     Attribute.Value = single(values)';
-        
+
   case 'String'
     Attribute.Nctype = 12;
     Attribute.Datatype = 'string';
     shape = double(jatt.getLength);
     Attribute.Value = snc_pp_strings( jatt, jatt.getValues(), shape) ;
-        
+
   case 'char'
     Attribute.Nctype = 2;
     Attribute.Datatype = 'char';
     Attribute.Value = char ( jatt.getStringValue());
-        
+
   case 'byte'
     Attribute.Nctype = 1;
     Attribute.Datatype = 'int8';
-        
+
     j_array = jatt.getValues();
     values = j_array.copyTo1DJavaArray();
     Attribute.Value = int8(values)';
-        
+
   case 'short'
     Attribute.Nctype = 3;
     Attribute.Datatype = 'int16';
-        
+
     j_array = jatt.getValues();
     values = j_array.copyTo1DJavaArray();
     Attribute.Value = int16(values)';
-        
+
   case 'int'
     Attribute.Nctype = 4;
     Attribute.Datatype = 'int32';
-        
+
     j_array = jatt.getValues();
     values = j_array.copyTo1DJavaArray();
     Attribute.Value = int32(values)';
-        
+
   case 'long'
     Attribute.Nctype = 4;
     Attribute.Datatype = 'int64';
-        
+
     j_array = jatt.getValues();
     values = j_array.copyTo1DJavaArray();
     Attribute.Value = int64(values)';
-        
+
   otherwise
     error(['NC_VARINFO: unhandledDatatype  ', ...
            'Unhandled attribute datatype ''%s''\n', datatype]);
@@ -867,7 +867,7 @@ return
 function value = nc_getpref(name)
 
 %   PREF = NC_GETPREF(NAME) returns the value of an SNCTOOLS preference.
-%   
+%
 %   This routine should not be called directly.
 
 persistent PRESERVE_FVD
@@ -888,7 +888,7 @@ function jncid = snc_opendap_open(ncfile)
 % password-protected, we will have to coerce netcdf-java to supply the
 % credentials.
 
-import ucar.nc2.dods.*  
+import ucar.nc2.dods.*
 
 % Is it a username/password protected URL?
 
@@ -903,7 +903,7 @@ else           % SncCreds is a custom java class supplied with SNCTOOLS.
   opendap.dap.DConnect2.setHttpClient(client);
   ucar.unidata.io.http.HTTPRandomAccessFile.setHttpClient(client);
   ucar.nc2.dataset.NetcdfDataset.setHttpClient(client);
-    
+
   jncid = DODSNetcdfFile(ncfile);
 end
 
